@@ -1,0 +1,23 @@
+services:
+  claude-sandbox:
+    build: .
+    container_name: claude-sandbox
+    restart: unless-stopped
+    ports:
+      - "2222:22"
+    volumes:
+      - /Users/yang/Desktop/Projects:/workspace
+      - ~/.claude:/root/.claude
+      - /var/run/docker.sock:/var/run/docker.sock
+      - conda-envs:/opt/conda/envs
+      - conda-pkgs:/opt/conda/pkgs
+      - pip-cache:/root/.cache/pip
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    stdin_open: true
+    tty: true
+
+volumes:
+  conda-envs:
+  conda-pkgs:
+  pip-cache:
